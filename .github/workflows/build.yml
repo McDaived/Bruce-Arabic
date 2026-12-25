@@ -1,0 +1,20 @@
+name: Build T-Embed CC1101
+on: [workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install PlatformIO
+        run: pip install -U platformio
+      - name: Build Firmware
+        run: pio run -e lilygo-t-embed-cc1101
+      - name: Upload Firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bruce-Arabic-CC1101
+          path: .pio/build/lilygo-t-embed-cc1101/firmware.bin
