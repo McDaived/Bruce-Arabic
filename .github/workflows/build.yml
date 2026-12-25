@@ -11,9 +11,9 @@ jobs:
           python-version: '3.11'
       - name: Install PlatformIO
         run: pip install -U platformio
+      - name: Fix Platform Version
+        run: sed -i 's/platform = espressif32.*/platform = espressif32@6.7.0/g' platformio.ini
       - name: Build Firmware
-        env:
-          PLATFORMIO_BUILD_FLAGS: "-fpermissive -Wno-error"
         run: pio run -e lilygo-t-embed-cc1101
       - name: Upload Firmware
         uses: actions/upload-artifact@v4
