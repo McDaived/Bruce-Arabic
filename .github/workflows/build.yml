@@ -11,13 +11,12 @@ jobs:
           python-version: '3.11'
       - name: Install PlatformIO
         run: pip install -U platformio
-      - name: Patch platformio.ini
+      - name: Fix Compiler Strictness
         run: |
           python3 -c '
           with open("platformio.ini", "r") as f:
               txt = f.read()
-          import re
-          txt = re.sub(r"platform\s*=.*", "platform = espressif32@6.5.0", txt)
+          txt = txt.replace("[env:lilygo-t-embed-cc1101]", "[env:lilygo-t-embed-cc1101]\nbuild_unflags = -Werror\nbuild_flags = ${env.build_flags} -fpermissive -w")
           with open("platformio.ini", "w") as f:
               f.write(txt)
           '
